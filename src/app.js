@@ -14,7 +14,7 @@ import errorMiddleware from "./middlewares/error.middleware.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import productRoutes from "./modules/products/product.routes.js";
 import cartRoutes from "./modules/cart/cart.routes.js";
-import orderRoutes from "./modules/order/order.routes.js";
+import orderRoutes from "./modules/orders/order.routes.js";
 
 const app = express();
 

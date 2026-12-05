@@ -2,7 +2,7 @@ import { Router } from "express";
 
 import cartController from "./cart.controller.js";
 import validate from "../../middlewares/validate.middleware.js";
-import { authenticate } from "../../middlewares/auth.middleware.js";
+import { authenticate } from "../../modules/auth/auth.middleware.js";
 import {
     addToCartSchema,
     updateCartItemSchema,

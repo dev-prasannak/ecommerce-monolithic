@@ -1,6 +1,6 @@
-import { verifyToken } from "../utils/jwt.js";
-import AppError from "../utils/AppError.js";
-import catchAsync from "../utils/catchAsync.js";
+import { verifyToken } from "../../utils/jwt.js";
+import AppError from "../../utils/AppError.js";
+import catchAsync from "../../utils/catchAsync.js";
 
 const authenticate = catchAsync(async (req, res, next) => {
     const authorizationHeader = req.headers.authorization;
