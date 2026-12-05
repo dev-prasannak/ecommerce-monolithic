@@ -9,3 +9,4 @@ describe("Auth API", () => {
         expect(res.status).toBe(401);
     });
 });
+

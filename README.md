@@ -185,12 +185,12 @@ Order statuses flow `pending → paid → shipped → delivered`. An order can b
 # Register
 curl -X POST http://localhost:5000/api/auth/register \
   -H "Content-Type: application/json" \
-  -d '{"name":"John Doe","email":"john@example.com","password":"StrongPass123"}'
+  -d '{"name":"John Doe","email":"john@example.com","password":"<your-password>"}'
 
 # Log in and copy the token from the response
 curl -X POST http://localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"john@example.com","password":"StrongPass123"}'
+  -d '{"email":"john@example.com","password":"<your-password>"}'
 
 # Add a product to the cart
 curl -X POST http://localhost:5000/api/cart/items \
