@@ -33,7 +33,7 @@ const authenticate = catchAsync(async (req, res, next) => {
 
     req.user = {
         id: user._id.toString(),
-        role: user.role,
+        role: user.role
     };
 
     next();
@@ -60,3 +60,4 @@ const authorize = (...allowedRoles) => {
 };
 
 export { authenticate, authorize };
+

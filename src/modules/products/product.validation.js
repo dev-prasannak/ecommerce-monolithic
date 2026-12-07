@@ -64,5 +64,10 @@ const productIdSchema = z.object({
     })
 });
 
-export { listProductsSchema, createProductSchema, updateProductSchema, productIdSchema };
+export {
+    listProductsSchema,
+    createProductSchema,
+    updateProductSchema,
+    productIdSchema
+};
 

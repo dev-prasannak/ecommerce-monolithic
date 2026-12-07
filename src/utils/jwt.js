@@ -12,3 +12,4 @@ const verifyToken = (token) => {
 };
 
 export { signToken, verifyToken };
+

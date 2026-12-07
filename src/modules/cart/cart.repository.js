@@ -11,12 +11,12 @@ class CartRepository {
             {
                 $setOnInsert: {
                     user: userId,
-                    items: [],
-                },
+                    items: []
+                }
             },
             {
                 upsert: true,
-                new: true,
+                new: true
             }
         );
     }

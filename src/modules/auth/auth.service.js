@@ -83,19 +83,21 @@ class AuthService {
     }
 
     async getCurrentUser(userId) {
-    const user = await userRepository.findById(userId);
-    if (!user || !user.isActive) {
-        throw new AppError("User not found", 404, { code: "USER_NOT_FOUND" });
+        const user = await userRepository.findById(userId);
+        if (!user || !user.isActive) {
+            throw new AppError("User not found", 404, {
+                code: "USER_NOT_FOUND"
+            });
+        }
+        return {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            isActive: user.isActive,
+            createdAt: user.createdAt
+        };
     }
-    return {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        isActive: user.isActive,
-        createdAt: user.createdAt
-    };
-}
 }
 
 export default new AuthService();

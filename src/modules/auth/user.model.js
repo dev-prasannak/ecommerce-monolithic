@@ -43,7 +43,7 @@ const userSchema = new mongoose.Schema(
         timestamps: true,
         versionKey: false
     }
-)
+);
 
 userSchema.index({ email: 1 }, { unique: true });
 

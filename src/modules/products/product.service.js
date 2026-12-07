@@ -9,7 +9,7 @@ class ProductService {
     }
 
     async getAllProducts({ page = 1, limit = 10 } = {}) {
-       const skip = (page - 1) * limit;
+        const skip = (page - 1) * limit;
         const products = await productRepository.findAll({ skip, limit });
 
         return products;
