@@ -6,7 +6,19 @@ class CartRepository {
     }
 
     async createForUser(userId) {
-        return await Cart.create({ user: userId, items: [] });
+        return await Cart.findOneAndUpdate(
+            { user: userId },
+            {
+                $setOnInsert: {
+                    user: userId,
+                    items: [],
+                },
+            },
+            {
+                upsert: true,
+                new: true,
+            }
+        );
     }
 
     async populateProducts(cart) {

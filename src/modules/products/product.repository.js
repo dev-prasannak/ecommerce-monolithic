@@ -5,9 +5,11 @@ class ProductRepository {
         return await Product.create(productData);
     }
 
-    async findAll() {
+    async findAll({ skip = 0, limit = 10 } = {}) {
         return await Product.find({ isActive: true })
             .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit)
             .lean();
     }
 

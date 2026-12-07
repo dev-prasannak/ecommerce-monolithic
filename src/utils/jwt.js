@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { env } from "../config/env";
+import { env } from "../config/env.js";
 
 const signToken = (payload) => {
     return jwt.sign(payload, env.JWT_SECRET, {
@@ -12,4 +12,3 @@ const verifyToken = (token) => {
 };
 
 export { signToken, verifyToken };
-

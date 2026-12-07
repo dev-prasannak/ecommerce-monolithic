@@ -1,6 +1,6 @@
 import request from "supertest";
 
-import app from "../app";
+import app from "../app.js";
 
 describe("Auth API", () => {
     it("returns 401 when accessing /me without a token", async () => {

@@ -13,7 +13,7 @@ class ProductController {
     });
 
     getAllProducts = catchAsync(async (req, res) => {
-        const products = await productService.getAllProducts();
+        const products = await productService.getAllProducts(req.validated.query);
 
         res.status(200).json({
             success: true,

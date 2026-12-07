@@ -1,6 +1,7 @@
 import { verifyToken } from "../../utils/jwt.js";
 import AppError from "../../utils/AppError.js";
 import catchAsync from "../../utils/catchAsync.js";
+import userRepository from "./user.repository.js";
 
 const authenticate = catchAsync(async (req, res, next) => {
     const authorizationHeader = req.headers.authorization;
@@ -11,7 +12,7 @@ const authenticate = catchAsync(async (req, res, next) => {
         });
     }
 
-    const token = authorizationHeader.split(" ")[0];
+    const token = authorizationHeader.split(" ")[1];
     let decodedToken;
 
     try {
@@ -22,9 +23,17 @@ const authenticate = catchAsync(async (req, res, next) => {
         });
     }
 
+    const user = await userRepository.findById(decodedToken.sub);
+
+    if (!user || !user.isActive) {
+        throw new AppError("User not found or inactive", 401, {
+            code: "UNAUTHORIZED"
+        });
+    }
+
     req.user = {
-        id: decodedToken.sub,
-        role: decodedToken.role
+        id: user._id.toString(),
+        role: user.role,
     };
 
     next();
@@ -51,4 +60,3 @@ const authorize = (...allowedRoles) => {
 };
 
 export { authenticate, authorize };
-
