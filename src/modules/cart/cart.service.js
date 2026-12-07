@@ -29,6 +29,15 @@ class CartService {
         );
 
         const newQuantity = (existingItem?.quantity || 0) + quantity;
+
+        if (newQuantity > 10) {
+            throw new AppError(
+                400,
+                "MAX_QUANTITY_EXCEEDED",
+                "Maximum quantity allowed is 100"
+            );
+        }
+
         this.ensureStock(product, newQuantity);
 
         if (existingItem) {

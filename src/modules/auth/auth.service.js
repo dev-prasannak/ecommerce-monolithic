@@ -26,7 +26,7 @@ class AuthService {
             name: userData.name,
             email: userData.email,
             password: hashedPassword,
-            role: userData.role || "customer"
+            role: "customer"
         });
 
         logger.info({ userId: user._id }, "User registered successfully");
@@ -79,6 +79,23 @@ class AuthService {
                 role: user.role
             },
             token
+        };
+    }
+
+    async getCurrentUser(userId) {
+        const user = await userRepository.findById(userId);
+        if (!user || !user.isActive) {
+            throw new AppError("User not found", 404, {
+                code: "USER_NOT_FOUND"
+            });
+        }
+        return {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            isActive: user.isActive,
+            createdAt: user.createdAt
         };
     }
 }

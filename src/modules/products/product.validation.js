@@ -1,5 +1,12 @@
 import { z } from "zod";
 
+const listProductsSchema = z.object({
+    query: z.object({
+        page: z.coerce.number().int().min(1).default(1),
+        limit: z.coerce.number().int().min(1).max(50).default(10)
+    })
+});
+
 const createProductSchema = z.object({
     body: z
         .object({
@@ -57,5 +64,10 @@ const productIdSchema = z.object({
     })
 });
 
-export { createProductSchema, updateProductSchema, productIdSchema };
+export {
+    listProductsSchema,
+    createProductSchema,
+    updateProductSchema,
+    productIdSchema
+};
 
