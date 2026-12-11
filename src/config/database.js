@@ -4,7 +4,12 @@ import logger from "../logger/logger.js";
 
 const connectDB = async () => {
     try {
-        await mongoose.connect(env.MONGODB_URI, {});
+        await mongoose.connect(env.MONGODB_URI, {
+            maxPoolSize: 10,
+            minPoolSize: 2,
+            maxIdleTimeMS: 30000,
+            serverSelectionTimeoutMS: 5000
+        });
 
         logger.info(
             { database: mongoose.connection.name },

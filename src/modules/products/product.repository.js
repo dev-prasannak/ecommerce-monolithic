@@ -1,18 +1,22 @@
 import Product from "./product.model.js";
+import { env } from "../../config/env.js";
 
 class ProductRepository {
     async create(productData) {
         return await Product.create(productData);
     }
 
-    async findAll({ skip = 0, limit = 10 } = {}) {
+    // Read from secondary when available
+    async findAll({ skip = 0, limit = 10 }) {
         return await Product.find({ isActive: true })
+            .read(env.MONGO_READ_PREFERENCE)
             .sort({ createdAt: -1 })
             .skip(skip)
             .limit(limit)
             .lean();
     }
 
+    // Primary read: useful when reading before an update
     async findById(productId) {
         return await Product.findOne({
             _id: productId,
@@ -51,8 +55,14 @@ class ProductRepository {
 
     async decrementStock(productId, quantity) {
         return await Product.findOneAndUpdate(
-            { _id: productId, isActive: true, stock: { $gte: quantity } },
-            { $inc: { stock: -quantity } },
+            {
+                _id: productId,
+                isActive: true,
+                stock: { $gte: quantity }
+            },
+            {
+                $inc: { stock: -quantity }
+            },
             { new: true }
         ).lean();
     }

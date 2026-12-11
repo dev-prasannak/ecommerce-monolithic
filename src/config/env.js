@@ -12,6 +12,16 @@ const envSchema = z.object({
 
     MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
 
+    MONGO_READ_PREFERENCE: z
+        .enum([
+            "primary",
+            "primaryPreferred",
+            "secondary",
+            "secondaryPreferred",
+            "nearest"
+        ])
+        .default("primary"),
+
     CORS_ORIGIN: z.string().default("http://localhost:3000"),
 
     JWT_SECRET: z
